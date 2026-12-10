@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003924-9A10-JLTConjecture51SignedOmegaLimsup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity. For real $a>2$ and real $x\\ge 1$, set\n$$\nW_a(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-a)^{\\Omega(n)},\n\\qquad\ns_a=\\limsup_{x\\to+\\infty}\\frac{|W_a(x)|}{x^{\\log_2 a}}.\n$$\n\nTheorem 1.5 ensures that $s_a$ is finite. Prove that\n$$\n\\lim_{a\\to+\\infty}s_a=1.\n$$",
+          "title": "Johnston–Leong–Tudzi Conjecture 5.1 on the normalized limsup of signed Omega sums",
+          "value": "The conjecture determines the asymptotic size of the limsup as the weight parameter grows. The upper bound in Theorem 1.5 tends to $1$, so resolving the conjecture also requires a lower bound approaching $1$."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $\\Omega(n)$ 为按重数计的素因子个数。对实数 $a>2$ 和实数 $x\\ge 1$，定义\n$$\nW_a(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-a)^{\\Omega(n)},\n\\qquad\ns_a=\\limsup_{x\\to+\\infty}\\frac{|W_a(x)|}{x^{\\log_2 a}}.\n$$\n\n定理 1.5 保证 $s_a$ 有限。证明\n$$\n\\lim_{a\\to+\\infty}s_a=1.\n$$",
+          "title": "Johnston–Leong–Tudzi 关于带符号求和函数归一化上极限的猜想 5.1",
+          "value": "该猜想确定权重参数增大时上极限的渐近大小。定理 1.5 的上界趋于 $1$，还需给出同样趋于 $1$ 的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel R. Johnston",
+          "Nicol Leong",
+          "Sebastian Tudzi"
+        ],
+        "locator": "§5.2, Conjecture 5.1, p. 25. It refers to Theorem 1.5 and Eq. (1.8), p. 3.",
+        "path": "README.md",
+        "prior_credit": "Johnston, Leong, and Tudzi posed Conjecture 5.1. Their Theorem 1.5 establishes the finite real limsup for each a > 2 and gives an upper bound tending to 1. The pinned TrureTuring declaration JLTConjecture.result proves the full parameter limit.",
+        "revision": "4a297c956a1d28db49296045035e67c63d812565",
+        "sha256": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7"
+      },
+      "state": "preparing",
+      "target_digest": "f00e20b2c66b2ab160dcaf8eb4fe5d8eb56dcdd415dab9a6262d50e999d6c765"
+    }
+  }
 }
