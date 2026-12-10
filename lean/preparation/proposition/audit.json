@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At x equal to 1 the interval is the singleton containing 1 and Omega of 1 is zero. For fractional x the floor leaves exactly the positive integers at most x.",
+      "clause": "signed-sum-definition",
+      "conclusion": "The first clause defines W_a as the sum over all positive integers through floor x with the signed weight (-a) raised to the multiplicity count. Both language fields preserve this formula.",
+      "definitions": "The source Omega multiplicity definition is represented by ArithmeticFunction.cardFactors. Nat.floor x and the exponent (-a) to that natural count reproduce the displayed W_a summand and bounds.",
+      "dependencies": "The formula depends only on the paper definition of Omega and the finite integer interval. The Lean implementation imports Mathlib and uses the standard arithmetic-function multiplicity counter.",
+      "hypotheses": "The response states that a is real with a greater than 2 and x is real, and that n is a positive integer bounded by x. The frozen target has matching real and natural types.",
+      "nonvacuity": "For every x at least 1, the interval contains one, so the sum is nonempty and the definition is meaningful on the stated source domain.",
+      "quantifiers": "The source quantifies over positive integer n inside the sum and permits every real a greater than 2 and real x at least 1. The Lean Finset interval has exactly the positive-natural cutoff.",
+      "scope_and_credit": "The authors define Omega on page 1 and W_a on page 3. This clause covers the signed summatory function used in Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real atTop eventually satisfies x at least 1, so the values of the total function at smaller cutoffs have no effect on the source upper limit.",
+      "clause": "normalized-limsup-definition",
+      "conclusion": "For each admissible a the real number named s_a is the upper limit in equation (1.8). Its finite value is supplied by Theorem 1.5 as source background.",
+      "definitions": "Lean takes the absolute value of the entire signed sum, divides by x raised to Real.logb 2 a, and takes Filter.limsup of that quotient along real atTop.",
+      "dependencies": "The definition uses the signed sum, absolute value, real exponentiation, base-two logarithm, and the real atTop filter. Theorem 1.5 establishes finiteness.",
+      "hypotheses": "The paper gives finiteness for each real a greater than 2 in Theorem 1.5. The normalization is evaluated on the tail x at least 1, where the denominator is positive.",
+      "nonvacuity": "The real upper tail is unbounded, the normalized absolute values are nonnegative there, and the source Theorem 1.5 supplies a finite upper limit.",
+      "quantifiers": "For each fixed real a greater than 2, the inner upper limit varies real x toward positive infinity. The Lean lambda binds real x while a remains fixed.",
+      "scope_and_credit": "Equation (1.8) and its finiteness statement belong to Theorem 1.5 of Johnston, Leong, and Tudzi. They identify the real function used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Restricting real atTop to a greater than 2 leaves the same filter. The endpoint a equal to 2 belongs to the separate problem involving s_W.",
+      "clause": "parameter-limit",
+      "conclusion": "The conjecture asserts that the outer limit is exactly real 1. The Lean proposition has this affirmative direction, and the solution declares wishpool_solution.",
+      "definitions": "The outer Filter.Tendsto applies to the real function jltNormalizedLimsup and uses real atTop as its source filter and the neighborhood filter at 1 as its destination.",
+      "dependencies": "The outer limit uses the upper limit defined in equation (1.8). TrureTuring result at the fixed commit states precisely this Tendsto formula after unfolding W and s.",
+      "hypotheses": "Every sufficiently large real parameter satisfies a greater than 2. The Lean total extension of s_a agrees with the function from Theorem 1.5 throughout that tail.",
+      "nonvacuity": "For every positive tolerance, convergence requires a bound on the deviation of s_a from 1 for all real a in a sufficiently large, unbounded tail.",
+      "quantifiers": "After forming s_a for each real a greater than 2, the conjecture takes an ordinary limit along real a tending to positive infinity.",
+      "scope_and_credit": "The three authors posed this limit in Conjecture 5.1 on page 25. The fixed TrureTuring declaration supplies the complete affirmative proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4c9179e62fcf0f235005c7747f6c5dca15ee47598c32bf476032ad0a2b73a79",
+  "repository": "lean4human/L4H-20261210-003924-9A10-JLTConjecture51SignedOmegaLimsup",
+  "reviewer_operation": "site-review-ej0X8qIrXO5iD9yGXk1rBS6W8K3UWZtLfGXwKpQnN8M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the signed sum and its integer cutoff, the finite real inner limsup of Theorem 1.5, and the outer convergence asserted by Conjecture 5.1. The frozen assumptions record the real domains and base of the logarithm. Both atTop filters eventually lie in the paper domains, and the target preserves the order of limits, the absolute normalization, and convergence to real 1.",
+  "source_digest": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7",
+  "target_id": "proposition"
+}

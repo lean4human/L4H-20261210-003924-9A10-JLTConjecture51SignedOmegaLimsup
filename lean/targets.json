@@ -24,6 +24,30 @@
           "value": "该猜想确定权重参数增大时上极限的渐近大小。定理 1.5 的上界趋于 $1$，还需给出同样趋于 $1$ 的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At x equal to 1 the summation interval contains exactly n equal to 1. At a nonintegral x its largest integer is floor x. Both real filters eventually lie inside the source domains.",
+        "correspondence": {
+          "conclusion": "The target is Filter.Tendsto jltNormalizedLimsup Filter.atTop to the neighborhood of real one, which has the same direction as the source limit a to positive infinity.",
+          "correspondence": "Unfolding jltSignedSum and jltNormalizedLimsup matches the fixed upstream W and s definitions. The Solution theorem applies the upstream result by simpa only over these definitions.",
+          "definitions": "The Lean sum uses Nat.floor for the integer cutoff and ArithmeticFunction.cardFactors for multiplicity. The normalized expression uses absolute value, Real.logb 2 a, and Filter.limsup.",
+          "hypotheses": "The source takes real a greater than 2 and real cutoffs x at least 1, with positive integers n in the sum. The two atTop filters eventually lie in the respective source domains.",
+          "reviewer": "site-review-ej0X8qIrXO5iD9yGXk1rBS6W8K3UWZtLfGXwKpQnN8M",
+          "scope": "The proof obligation is the outer limit in Conjecture 5.1. Theorem 1.5 supplies the definition and finiteness of s_a. Conjecture 1.4 concerns a separate eventual inequality for each fixed parameter.",
+          "source_statement": "Conjecture 5.1 on page 25 asserts that s_a tends to 1 as a tends to positive infinity. Theorem 1.5 and equation (1.8) on page 3 supply its definition and finiteness, and the frozen README expands those references."
+        },
+        "dependencies": "The paper cites Theorem 1.5 for finiteness of the inner limsup. The fixed Lean result at the pinned TrureTuring revision proves the full outer limit, and the submitted Solution only unfolds the frozen definitions.",
+        "domains": "The source uses real parameters a and x with a greater than 2 and x at least 1, while n ranges over positive naturals. The Lean types and eventual filter domains encode the same mathematical objects.",
+        "evidence": {
+          "audit_sha256": "b61c4ba7c8d31c8637da55ee123b3d0a15fbc41cb60806c9fba4589cc4e2ca6b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4c9179e62fcf0f235005c7747f6c5dca15ee47598c32bf476032ad0a2b73a79"
+        },
+        "nonvacuity": "The real tails x at least 1 and a greater than 2 are unbounded. On the inner tail the denominator is positive and Theorem 1.5 gives a finite limsup for each admissible a.",
+        "preparer": "site-publication-4a297c956a1d28db49296045035e67c63d812565",
+        "reviewer": "site-review-ej0X8qIrXO5iD9yGXk1rBS6W8K3UWZtLfGXwKpQnN8M",
+        "source_sha256": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7",
+        "target_digest": "f00e20b2c66b2ab160dcaf8eb4fe5d8eb56dcdd415dab9a6262d50e999d6c765"
+      },
       "source": {
         "authors": [
           "Daniel R. Johnston",
@@ -36,7 +60,7 @@
         "revision": "4a297c956a1d28db49296045035e67c63d812565",
         "sha256": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f00e20b2c66b2ab160dcaf8eb4fe5d8eb56dcdd415dab9a6262d50e999d6c765"
     }
   }
