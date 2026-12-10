@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity. For real $a>2$ and real $x\\ge 1$, set\n$$\nW_a(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-a)^{\\Omega(n)},",
+      "id": "signed-sum-definition",
+      "lean_fragment": "noncomputable def jltSignedSum (a x : ℝ) : ℝ :=\n  ∑ n ∈ Finset.Icc 1 (Nat.floor x), (-a) ^ ArithmeticFunction.cardFactors n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_a=\\limsup_{x\\to+\\infty}\\frac{|W_a(x)|}{x^{\\log_2 a}}.\n$$\n\nTheorem 1.5 ensures that $s_a$ is finite. Prove that",
+      "id": "normalized-limsup-definition",
+      "lean_fragment": "noncomputable def jltNormalizedLimsup (a : ℝ) : ℝ :=\n  Filter.limsup (fun x : ℝ => |jltSignedSum a x| / x ^ Real.logb 2 a) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 1.5 ensures that $s_a$ is finite. Prove that\n$$\n\\lim_{a\\to+\\infty}s_a=1.\n$$",
+      "id": "parameter-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto jltNormalizedLimsup Filter.atTop (𝓝 (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a297c956a1d28db49296045035e67c63d812565",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target defines the same signed sum, real inner limsup, and outer real limit. The fixed upstream result supplies a complete proof of this proposition.",
+      "credit": "Daniel R. Johnston, Nicol Leong, and Sebastian Tudzi posed Conjecture 5.1 in arXiv:2408.04143v3, page 25, and established the finiteness result in Theorem 1.5. TrureTuring supplies the fixed Lean proof of the conjecture.",
+      "motivation": "Section 5.2 of the cited paper proposes the large-parameter limit of the normalized limsup from Theorem 1.5 for the signed Omega summatory function.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity. For real $a>2$ and real $x\\ge 1$, set\n$$\nW_a(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-a)^{\\Omega(n)},\n\\qquad\ns_a=\\limsup_{x\\to+\\infty}\\frac{|W_a(x)|}{x^{\\log_2 a}}.\n$$\n\nTheorem 1.5 ensures that $s_a$ is finite. Prove that\n$$\n\\lim_{a\\to+\\infty}s_a=1.\n$$",
+      "title": "Johnston–Leong–Tudzi Conjecture 5.1 on the normalized limsup of signed Omega sums"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标定义了相同的带符号求和、实值内层上极限和外层实参数极限。固定上游声明给出了该命题的完整证明。",
+      "credit": "Daniel R. Johnston、Nicol Leong 和 Sebastian Tudzi 在 arXiv:2408.04143v3 第 25 页提出猜想 5.1，并在定理 1.5 证明内层上极限有限。完整猜想的固定 Lean 证明由 TrureTuring 给出。",
+      "motivation": "所引论文第 5.2 节研究定理 1.5 中归一化上极限在实参数增大时的行为，并提出带符号 Omega 求和函数的参数极限猜想。",
+      "statement": "对正整数 $n$，令 $\\Omega(n)$ 为按重数计的素因子个数。对实数 $a>2$ 和实数 $x\\ge 1$，定义\n$$\nW_a(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-a)^{\\Omega(n)},\n\\qquad\ns_a=\\limsup_{x\\to+\\infty}\\frac{|W_a(x)|}{x^{\\log_2 a}}.\n$$\n\n定理 1.5 保证 $s_a$ 有限。证明\n$$\n\\lim_{a\\to+\\infty}s_a=1.\n$$",
+      "title": "Johnston–Leong–Tudzi 关于带符号求和函数归一化上极限的猜想 5.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003924-9A10-JLTConjecture51SignedOmegaLimsup",
+  "review_scope": {
+    "boundary_cases": "At x equal to 1 the summation interval contains exactly n equal to 1. At a nonintegral x its largest integer is floor x. Both real filters eventually lie inside the source domains.",
+    "correspondence": {
+      "conclusion": "The target is Filter.Tendsto jltNormalizedLimsup Filter.atTop to the neighborhood of real one, which has the same direction as the source limit a to positive infinity.",
+      "correspondence": "Unfolding jltSignedSum and jltNormalizedLimsup matches the fixed upstream W and s definitions. The Solution theorem applies the upstream result by simpa only over these definitions.",
+      "definitions": "The Lean sum uses Nat.floor for the integer cutoff and ArithmeticFunction.cardFactors for multiplicity. The normalized expression uses absolute value, Real.logb 2 a, and Filter.limsup.",
+      "hypotheses": "The source takes real a greater than 2 and real cutoffs x at least 1, with positive integers n in the sum. The two atTop filters eventually lie in the respective source domains.",
+      "reviewer": "site-review-ej0X8qIrXO5iD9yGXk1rBS6W8K3UWZtLfGXwKpQnN8M",
+      "scope": "The proof obligation is the outer limit in Conjecture 5.1. Theorem 1.5 supplies the definition and finiteness of s_a. Conjecture 1.4 concerns a separate eventual inequality for each fixed parameter.",
+      "source_statement": "Conjecture 5.1 on page 25 asserts that s_a tends to 1 as a tends to positive infinity. Theorem 1.5 and equation (1.8) on page 3 supply its definition and finiteness, and the frozen README expands those references."
+    },
+    "dependencies": "The paper cites Theorem 1.5 for finiteness of the inner limsup. The fixed Lean result at the pinned TrureTuring revision proves the full outer limit, and the submitted Solution only unfolds the frozen definitions.",
+    "domains": "The source uses real parameters a and x with a greater than 2 and x at least 1, while n ranges over positive naturals. The Lean types and eventual filter domains encode the same mathematical objects.",
+    "nonvacuity": "The real tails x at least 1 and a greater than 2 are unbounded. On the inner tail the denominator is positive and Theorem 1.5 gives a finite limsup for each admissible a.",
+    "preparer": "site-publication-4a297c956a1d28db49296045035e67c63d812565",
+    "reviewer": "site-review-ej0X8qIrXO5iD9yGXk1rBS6W8K3UWZtLfGXwKpQnN8M",
+    "source_sha256": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7",
+    "target_digest": "f00e20b2c66b2ab160dcaf8eb4fe5d8eb56dcdd415dab9a6262d50e999d6c765"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel R. Johnston",
+      "Nicol Leong",
+      "Sebastian Tudzi"
+    ],
+    "locator": "§5.2, Conjecture 5.1, p. 25. It refers to Theorem 1.5 and Eq. (1.8), p. 3.",
+    "path": "README.md",
+    "prior_credit": "Johnston, Leong, and Tudzi posed Conjecture 5.1. Their Theorem 1.5 establishes the finite real limsup for each a > 2 and gives an upper bound tending to 1. The pinned TrureTuring declaration JLTConjecture.result proves the full parameter limit.",
+    "revision": "4a297c956a1d28db49296045035e67c63d812565",
+    "sha256": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7"
+  },
+  "source_digest": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7",
+  "sources": {
+    "README.md": {
+      "sha256": "b2293cb3a812fbf1a7f1cb39df6c813fb58a13ea93be8028213126429eb275c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\n/-- The sum of the signed weights at positive integers at most x. -/\nnoncomputable def jltSignedSum (a x : ℝ) : ℝ :=\n  ∑ n ∈ Finset.Icc 1 (Nat.floor x), (-a) ^ ArithmeticFunction.cardFactors n\n\n/-- The real limsup in Theorem 1.5. -/\nnoncomputable def jltNormalizedLimsup (a : ℝ) : ℝ :=\n  Filter.limsup (fun x : ℝ => |jltSignedSum a x| / x ^ Real.logb 2 a) Filter.atTop\n\n/-- Johnston–Leong–Tudzi Conjecture 5.1. -/\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto jltNormalizedLimsup Filter.atTop (𝓝 (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "f00e20b2c66b2ab160dcaf8eb4fe5d8eb56dcdd415dab9a6262d50e999d6c765"
+  },
+  "target_id": "proposition"
+}
